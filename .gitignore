@@ -53,3 +53,14 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# autotools derived files
+
+Makefile
+autom4te.cache/
+config.log
+config.status
+configure
+configure~
+pkgIndex.tcl
+

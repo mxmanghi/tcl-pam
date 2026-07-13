@@ -21,6 +21,8 @@ dnl	to configure the system for the local environment.
 
 AC_INIT([pam],[m4_esyscmd_s([cat VERSION])],[mxmanghi@apache.org],[tcl-pam])
 
+m4_include([tclconfig/tcl.m4])
+
 #--------------------------------------------------------------------
 # Call TEA_INIT as the first TEA_ macro to set up initial vars.
 # This will define a ${TEA_PLATFORM} variable == "unix" or "windows"
@@ -71,7 +73,7 @@ TEA_SETUP_COMPILER
 # and PKG_TCL_SOURCES.
 #-----------------------------------------------------------------------
 
-TEA_ADD_SOURCES([sample.c tclsample.c])
+TEA_ADD_SOURCES([unix/pam.c])
 TEA_ADD_HEADERS([])
 TEA_ADD_INCLUDES([])
 TEA_ADD_LIBS([])
