@@ -1,0 +1,94 @@
+.\" .HS tcl-pam tcl
+.\" .BS
+.TH "tcl-pam" "n" "1.0" "Tcl-Extensions" ""
+.SH "NAME"
+tcl\-pam \- PAM Authentication for Tcl
+.SH "SYNOPSIS"
+\fBpackage require pam\fI\fR
+.PP 
+\fBpam\fI service username password\fR
+.PP 
+Returns: "Success" on success, otherwise an \fIError_Message\fR
+.SH "DESCRIPTION"
+This project provides a Tcl interface to Pluggable Authentication Modules as implemented in Linux. It implements a Tcl package that exports the client\-side functionality of PAM to the Tcl programming language. This allows Tcl scripts to use PAM for authentication.
+.PP 
+Pluggable authentication modules or PAM are a mechanism to integrate multiple low\-level authentication schemes into a high\-level application programming interface (API), which allows for programs that rely on authentication to be written independently of the underlying authentication scheme. 
+.PP 
+PAM is currently supported in the AIX operating system, FreeBSD, HP\-UX, Linux, Mac OS X, NetBSD and Solaris. PAM was later standardized as part of the X/Open UNIX standardization process, resulting in the X/Open Single Sign\-on (XSSO) standard.
+.PP 
+\fIservice\fR A string that identifies the program or service that requests PAM authentication. There must be a PAM entry to handle this program or service. Read Linux\-PAM documentation for details.
+.PP 
+\fIusername\fR The username string.
+.PP 
+\fIpassword\fR The password string.
+.PP 
+The \fIError_Message\fR can be one of the following self\-explanatory strings:
+.PP 
+"General failure."
+.br 
+"General failure."
+.br 
+"Memory buffer error."
+.br 
+"Internal error. The implementation has a bug."
+.br 
+"The user was not authenticated."
+.br 
+"For some reason the application does not have sufficient credentials to authenticate the user."
+.br 
+"One or more of the authentication modules has reached its limit of tries authenticating the user. Do not try again."
+.br 
+"User unknown to authentication service."
+.PP 
+On success the string "Success" is returned.
+.SH "EXAMPLE"
+.nf 
+package require pam
+
+fconfigure stdout \-buffering none
+fconfigure stdin \-buffering none
+
+puts \-nonewline "Username: "
+gets stdin user
+
+puts \-nonewline "Password: "
+gets stdin pass
+
+puts [pam "sudo" $user $pass]
+.fo
+.SH "OUTPUT"
+.nf 
+Username: root
+Password: blablabla
+Success
+
+Username: root
+Password: blablabla1
+The user was not authenticated.
+.fo
+.SH "AUTHOR"
+Alexandros Stergiakis
+sterg@kth.se
+.SH "COPYRIGHT"
+.PP 
+Copyright (C) 2008  Alexandros Stergiakis
+.PP 
+This program is free software: you can redistribute it and/or 
+.br 
+modify it under the terms of the GNU General Public License as 
+.br 
+published by the Free Software Foundation, either version 3 of 
+.br 
+the License, or (at your option) any later version.
+.PP 
+This program is distributed in the hope that it will be useful,
+.br 
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+.br 
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+.br 
+GNU General Public License for more details.
+.PP 
+You should have received a copy of the GNU General Public License
+.br 
+along with this program.  If not, see <http://www.gnu.org/licenses/>.

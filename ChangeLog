@@ -1,0 +1,4 @@
+1.1 02-03-2008 Initial Version
+    * Corrected a very important bug that was causing unexplained authentication failures.
+
+1.0 21-01-2008 Initial Version
